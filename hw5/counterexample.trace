@@ -1,0 +1,26 @@
+pan: ltl formula response
+MSC: ~G 80
+  1:	proc  0 (response) protocol.pml:80 (state 5)	[(1)]
+  2:	proc  1 (Protocol) protocol.pml:9 (state 16)	[D_STEP9]
+  3:	proc  0 (response) protocol.pml:80 (state 5)	[((!(!((phase==REQ)))&&!((phase==ACK))))]
+  4:	proc  1 (Protocol) protocol.pml:9 (state 16)	[D_STEP11]
+<<<<<START OF CYCLE>>>>>
+MSC: ~G 85
+  5:	proc  0 (response) protocol.pml:85 (state 10)	[(!((phase==ACK)))]
+  6:	proc  1 (Protocol) protocol.pml:9 (state 16)	[D_STEP11]
+spin: trail ends after 6 steps
+#processes 2:
+  6:	proc 0 (response)  protocol.pml:85 (state 10) (invalid end state)
+		(!((phase==ACK)))
+  6:	proc 1 (Protocol)  protocol.pml:9 (state 16) (invalid end state)
+		D_STEP9
+		D_STEP11
+		D_STEP13
+		D_STEP14
+		D_STEP15
+global vars:
+	mtype  IDLE:	4
+	mtype  REQ:	3
+	mtype  ACK:	2
+	mtype  ERROR:	1
+	mtype  phase:	3
